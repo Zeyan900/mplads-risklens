@@ -2,6 +2,7 @@
   "name": "nigrani-mplad",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

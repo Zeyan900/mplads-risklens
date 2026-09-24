@@ -2,7 +2,13 @@
 ### Smart India Hackathon 2026 | Problem Statement: PS 26102
 **Sponsor:** Ministry of Statistics and Programme Implementation (MoSPI), Data Informatics & Innovation Division  
 **Team:** Hacksmiths  
-**Live Prototype URL:** `http://localhost:3000`
+**Live Deployed Application:** [https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/](https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-success?style=for-the-badge&logo=vercel)](https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-blue?style=for-the-badge&logo=github)](https://github.com/Zeyan900/mplads-risklens)
+
+> 🌐 **Live Web Application:** [https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/](https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/)  
+> Access and explore the fully interactive deployed prototype online.
 
 ---
 
@@ -112,6 +118,15 @@ nigrani-mplad/
 ---
 
 ## ⚡ Getting Started
+
+### 🌐 Direct Online Access (No Installation Required)
+
+Anyone can immediately test and evaluate the live platform here:
+👉 **[Launch Live Deployment (Vercel)](https://mplads-risklens-git-main-zeyans-projects-8505faaa.vercel.app/)**
+
+---
+
+### 💻 Local Development Setup
 
 ### 1. Clone & Install Dependencies
 
