@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { getStoredAuditLog } from "@/lib/storage";
+import { INITIAL_AUDIT_LOG } from "@/lib/seed-data";
 import { AuditLogEntry } from "@/types/mplad";
 import { History, ShieldCheck, Clock, User, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 
 export default function AuditTrailPage() {
-  const [auditLog, setAuditLog] = useState<AuditLogEntry[]>([]);
+  const [auditLog, setAuditLog] = useState<AuditLogEntry[]>(INITIAL_AUDIT_LOG);
 
   useEffect(() => {
     setAuditLog(getStoredAuditLog());
@@ -30,8 +31,9 @@ export default function AuditTrailPage() {
               Governance &amp; Accountability
             </span>
             <span className="text-slate-300">•</span>
-            <span className="text-xs text-slate-500 font-medium">Immutable Decision Ledger</span>
+            <span className="text-xs text-slate-500 font-medium">Chronological Decision Ledger</span>
           </div>
+
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
             Audit Trail &amp; Decision Lineage
           </h1>

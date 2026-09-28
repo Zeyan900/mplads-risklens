@@ -134,15 +134,15 @@ export function Header({
           <Link
             href="/admin"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all hover:text-[#123B6D]"
-            title="Open System Admin Console (ID: Prototype20)"
+            title="Open System Administration Console"
           >
-            <span className="text-[11px]">Admin</span>
+            <span className="text-[11px]">Admin Console</span>
           </Link>
 
           {/* Data Freshness Indicator */}
           <div className="hidden xl:flex items-center gap-1.5 text-[10px] text-slate-500 border-l border-slate-200 pl-3">
             <RefreshCw className="w-3 h-3 text-slate-400" />
-            <span>As on 18-Aug-2026</span>
+            <span>Demo snapshot as on 18-Aug-2026</span>
           </div>
         </div>
       </div>

@@ -237,11 +237,11 @@ export function OfficerDecisionModal({
             />
           </div>
 
-          {/* Audit Trail Immutable Guarantee */}
-          <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-2">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+          {/* Audit Trail Logging Guarantee */}
+          <div className="p-3 rounded-lg bg-blue-50/60 border border-blue-200/80 text-[11px] text-[#123B6D] flex items-start gap-2">
+            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#123B6D]" />
             <span>
-              <strong>GIGW & Audit Compliance:</strong> This determination will update the work&apos;s review status and create an immutable record in the audit trail with timestamp, actor name, and rationale.
+              <strong>Audit Trail Logging:</strong> This determination will update the work&apos;s review status and record a chronological entry in the audit trail with timestamp, actor name, and rationale.
             </span>
           </div>
 

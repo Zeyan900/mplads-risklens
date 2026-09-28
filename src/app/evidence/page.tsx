@@ -133,11 +133,12 @@ export default function EvidenceCentrePage() {
                   {item.verified ? (
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
                       <CheckCircle2 className="w-3 h-3" />
-                      Cryptographically Verified
+                      Audit-Verified Record
                     </span>
                   ) : (
                     <span className="text-[10px] text-amber-700 font-semibold">Under Audit Verification</span>
                   )}
+
 
                   <button
                     type="button"
