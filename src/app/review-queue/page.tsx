@@ -8,12 +8,14 @@ import { getStoredWorks } from "@/lib/storage";
 import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
 import { EmptyStateFallback } from "@/components/SkeletonLoader";
-import { ShieldAlert, AlertTriangle, Clock, CheckCircle2, FileSearch } from "lucide-react";
+import { ShieldAlert, AlertTriangle, Clock, CheckCircle2, FileSearch, HelpCircle } from "lucide-react";
+import { RiskScoreExplainerModal } from "@/components/RiskScoreExplainerModal";
 
 export default function ReviewQueuePage() {
   const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
   const [activeEvidenceWork, setActiveEvidenceWork] = useState<RecommendedWork | null>(null);
   const [isEvidenceDrawerOpen, setIsEvidenceDrawerOpen] = useState(false);
+  const [isScoreExplainerOpen, setIsScoreExplainerOpen] = useState(false);
 
   useEffect(() => {
     setWorks(getStoredWorks());
@@ -58,8 +60,16 @@ export default function ReviewQueuePage() {
             </p>
           </div>
 
-          {/* Mini Status Counters */}
-          <div className="flex items-center gap-2 text-xs">
+          {/* Mini Status Counters & Explainer Trigger */}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => setIsScoreExplainerOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-[#123B6D] text-xs font-semibold hover:bg-blue-100 transition-colors shadow-2xs"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-[#123B6D]" />
+              <span>How Risk Scoring Works</span>
+            </button>
             <div className="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-800 font-medium">
               <strong>{highCount}</strong> High Priority
             </div>
@@ -87,6 +97,12 @@ export default function ReviewQueuePage() {
         isOpen={isEvidenceDrawerOpen}
         onClose={() => setIsEvidenceDrawerOpen(false)}
         work={activeEvidenceWork || undefined}
+      />
+
+      {/* Risk Score Explainer Modal */}
+      <RiskScoreExplainerModal
+        isOpen={isScoreExplainerOpen}
+        onClose={() => setIsScoreExplainerOpen(false)}
       />
     </AppShell>
   );

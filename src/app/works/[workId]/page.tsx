@@ -28,7 +28,10 @@ import {
   ChevronRight,
   ShieldAlert,
   FileSearch,
+  Printer,
+  HelpCircle,
 } from "lucide-react";
+import { RiskScoreExplainerModal } from "@/components/RiskScoreExplainerModal";
 
 interface PageProps {
   params: Promise<{ workId: string }>;
@@ -48,7 +51,12 @@ export default function WorkIntelligencePage({ params }: PageProps) {
   const [role, setRole] = useState<UserRole>("district_authority");
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
   const [isDecisionModalOpen, setIsDecisionModalOpen] = useState(false);
+  const [isScoreExplainerOpen, setIsScoreExplainerOpen] = useState(false);
   const router = useRouter();
+
+  const handlePrintReport = () => {
+    window.print();
+  };
 
 
   useEffect(() => {
@@ -112,8 +120,29 @@ export default function WorkIntelligencePage({ params }: PageProps) {
   return (
     <AppShell>
       <div className="space-y-6 max-w-5xl mx-auto">
+        {/* Printable Official Report Header (Shown only during print/PDF export) */}
+        <div className="print-only border-b-2 border-slate-900 pb-4 mb-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Government of India • Ministry of Statistics &amp; Programme Implementation (MoSPI)
+              </span>
+              <h1 className="text-xl font-bold text-slate-900">
+                MPLADS Work Administrative Review Dossier
+              </h1>
+              <p className="text-xs text-slate-600">
+                Certified Anomaly Detection &amp; Audit Trail Record
+              </p>
+            </div>
+            <div className="text-right text-xs">
+              <span className="font-mono font-bold block">{work.unique_work_number}</span>
+              <span className="text-slate-500">{DEMO_SNAPSHOT_NOTE}</span>
+            </div>
+          </div>
+        </div>
+
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between no-print">
           <Link
             href="/review-queue"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#123B6D] transition-colors group"
@@ -162,15 +191,27 @@ export default function WorkIntelligencePage({ params }: PageProps) {
               </p>
             </div>
 
-            {/* Quick Action Button */}
-            <button
-              type="button"
-              onClick={() => setIsDecisionModalOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#123B6D] text-white text-xs font-semibold hover:bg-[#0B2340] transition-colors shadow-xs shrink-0 self-start"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>Record Officer Determination</span>
-            </button>
+            {/* Action Buttons */}
+            <div className="flex items-center gap-2 shrink-0 self-start flex-wrap">
+              <button
+                type="button"
+                onClick={handlePrintReport}
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors shadow-2xs"
+                title="Download / Print Official Review Report (PDF)"
+              >
+                <Printer className="w-4 h-4 text-slate-500" />
+                <span>Download Review Report</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsDecisionModalOpen(true)}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#123B6D] text-white text-xs font-semibold hover:bg-[#0B2340] transition-colors shadow-xs"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Record Officer Determination</span>
+              </button>
+            </div>
           </div>
 
           {/* Institutional Identifiers Grid */}
@@ -270,10 +311,20 @@ export default function WorkIntelligencePage({ params }: PageProps) {
                 {topSignal ? topSignal.title : "Risk Signal Evaluation"}
               </h2>
             </div>
-            <div className="text-right">
-              <span className="text-xs text-slate-500">Composite Risk Score</span>
-              <div className="text-2xl font-black font-mono text-red-700">
-                {work.risk_score}<span className="text-xs text-slate-400 font-normal">/100</span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setIsScoreExplainerOpen(true)}
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#123B6D] text-[11px] font-semibold transition-colors"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-[#123B6D]" />
+                <span>How this score works</span>
+              </button>
+              <div className="text-right">
+                <span className="text-xs text-slate-500 block">Composite Risk Score</span>
+                <div className="text-2xl font-black font-mono text-red-700">
+                  {work.risk_score}<span className="text-xs text-slate-400 font-normal">/100</span>
+                </div>
               </div>
             </div>
           </div>
@@ -530,6 +581,12 @@ export default function WorkIntelligencePage({ params }: PageProps) {
         onClose={() => setIsDecisionModalOpen(false)}
         work={work}
         onDecisionSaved={(updated) => setWork(updated)}
+      />
+
+      {/* Risk Score Explainer Modal */}
+      <RiskScoreExplainerModal
+        isOpen={isScoreExplainerOpen}
+        onClose={() => setIsScoreExplainerOpen(false)}
       />
     </AppShell>
   );

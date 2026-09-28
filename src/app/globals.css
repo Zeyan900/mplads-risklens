@@ -98,6 +98,33 @@ body {
   animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Print optimization for Review Dossier */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  header, nav, aside, button, footer, .no-print {
+    display: none !important;
+  }
+  main {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  * {
+    box-shadow: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+
 /* Leaflet map styling overrides */
 .leaflet-container {
   width: 100%;

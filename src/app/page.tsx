@@ -20,9 +20,11 @@ import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
 import { AppShell } from "@/components/AppShell";
 import { DEMO_SNAPSHOT_NOTE } from "@/lib/constants";
+import { GuidedTourModal } from "@/components/GuidedTourModal";
 
 export default function LandingPage() {
   const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
+  const [isTourOpen, setIsTourOpen] = useState(false);
 
   useEffect(() => {
     setWorks(getStoredWorks());
@@ -64,6 +66,15 @@ export default function LandingPage() {
                 <span>Launch District Dashboard</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
+
+              <button
+                type="button"
+                onClick={() => setIsTourOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-sm font-semibold hover:bg-amber-100 transition-colors shadow-2xs"
+              >
+                <Sparkles className="w-4 h-4 text-amber-600" />
+                <span>Take a 60-second tour</span>
+              </button>
 
               <Link
                 href="/review-queue"
@@ -283,6 +294,11 @@ export default function LandingPage() {
           </div>
         </section>
       </div>
+
+      <GuidedTourModal
+        isOpen={isTourOpen}
+        onClose={() => setIsTourOpen(false)}
+      />
     </AppShell>
   );
 }
