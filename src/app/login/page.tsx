@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { USER_ROLES } from "@/lib/constants";
+import { USER_ROLES, PROTOTYPE_DEMO_CREDENTIALS, PROTOTYPE_AUTH_DISCLAIMER } from "@/lib/constants";
 import { UserRole } from "@/types/mplad";
 import { setStoredRole, getStoredRole } from "@/lib/storage";
-import { Building, MapPin, Shield, UserCheck, FileText, Scale, Check, ArrowRight } from "lucide-react";
+import { Building, MapPin, Shield, UserCheck, FileText, Scale, Check, ArrowRight, KeyRound } from "lucide-react";
 
 export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState<UserRole>("district_authority");
@@ -58,7 +58,7 @@ export default function LoginPage() {
         </Link>
 
         <span className="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-          Controlled Demo Login
+          {PROTOTYPE_AUTH_DISCLAIMER}
         </span>
       </div>
 
@@ -74,6 +74,43 @@ export default function LoginPage() {
           <p className="text-xs text-slate-600">
             For demonstration and judging purposes, select from 6 authorized operational roles to view custom dashboards and permission tiers.
           </p>
+        </div>
+
+        {/* Prototype Login Demo Access Box */}
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                <KeyRound className="w-3.5 h-3.5 text-[#123B6D]" />
+                Prototype login:
+              </span>
+              <span className="text-[10px] font-bold text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded-full border border-amber-300">
+                Public demo credentials
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-slate-600">
+              <div>
+                Username: <strong className="text-slate-900">{PROTOTYPE_DEMO_CREDENTIALS.username}</strong>
+              </div>
+              <div>
+                Password: <strong className="text-slate-900">{PROTOTYPE_DEMO_CREDENTIALS.password}</strong>
+              </div>
+            </div>
+            <p className="text-[11px] text-slate-500">
+              Default role: <strong>{PROTOTYPE_DEMO_CREDENTIALS.roleName}</strong>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              handleSelectRole("district_authority");
+              handleProceed();
+            }}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#123B6D] text-white text-xs font-semibold hover:bg-[#0B2340] transition-colors shadow-2xs whitespace-nowrap"
+          >
+            <span>Auto-Login as District Authority</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         {/* Roles Grid */}

@@ -292,11 +292,11 @@ export function GISMapComponent({
           <div className="font-bold text-slate-300 uppercase tracking-wider mb-1">Risk Legend</div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-            <span>High Priority Review (&gt;70)</span>
+            <span>High Priority Review (≥69)</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span>Medium Attention (40–70)</span>
+            <span>Medium Attention (40–68)</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />

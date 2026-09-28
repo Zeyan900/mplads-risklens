@@ -47,11 +47,12 @@ At national scale, this encompasses **>175,000 work records** and **>140,000 ven
    - Every determination is permanently recorded in the immutable chronological audit trail with timestamp and actor name.
 
 4. **Internal System Administration Console (`/admin`)**:
-   - **Admin Credentials:** `ID: Prototype20` | `Password: Admintest@1234`
+   - **Prototype Access:** Public demo credentials provided on the prototype login screen.
    - Dynamically reconfigure codified rule thresholds without redeploying code.
    - Toggle individual detection channels on/off.
-   - Simulate batch ingestion runs and inject custom test work records.
+   - Simulate batch ingestion runs and inspect test work records.
    - Export full audit logs as CSV.
+
 
 ---
 
@@ -153,11 +154,11 @@ npm run start
 
 ---
 
-## 🔑 Admin Access
+## 🔑 Prototype Demo Access
 
-- **Route:** `/admin/login` or click **Admin** in the header.
-- **Admin ID:** `Prototype20`
-- **Password:** `Admintest@1234`
+- **Route:** `/login` or `/admin/login`.
+- **Public Demo Access:** Labelled directly on the login screen ("Prototype login — demo access").
+- **Prototype Authentication:** Strictly for demonstration and judging review — not for production use.
 
 ---
 

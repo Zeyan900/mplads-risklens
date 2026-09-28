@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { loginAdmin, checkIsAdminAuthenticated } from "@/lib/admin-auth";
+import { PROTOTYPE_AUTH_DISCLAIMER, PROTOTYPE_DEMO_CREDENTIALS } from "@/lib/constants";
 import { ShieldCheck, Lock, User, ArrowRight, AlertCircle, ArrowLeft, KeyRound } from "lucide-react";
 
 export default function AdminLoginPage() {
@@ -36,8 +37,8 @@ export default function AdminLoginPage() {
   };
 
   const handleFillDemoCredentials = () => {
-    setAdminId("Prototype20");
-    setPassword("Admintest@1234");
+    setAdminId(PROTOTYPE_DEMO_CREDENTIALS.username);
+    setPassword(PROTOTYPE_DEMO_CREDENTIALS.password);
     setErrorMsg("");
   };
 
@@ -71,7 +72,7 @@ export default function AdminLoginPage() {
             <ShieldCheck className="w-6 h-6" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-            Internal Systems Control
+            {PROTOTYPE_AUTH_DISCLAIMER}
           </span>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             Administrator Gateway
@@ -99,7 +100,7 @@ export default function AdminLoginPage() {
                 type="text"
                 value={adminId}
                 onChange={(e) => setAdminId(e.target.value)}
-                placeholder="Prototype20"
+                placeholder={PROTOTYPE_DEMO_CREDENTIALS.username}
                 className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#123B6D]"
                 required
               />
@@ -155,15 +156,18 @@ export default function AdminLoginPage() {
         </form>
 
         {/* Credentials reminder */}
-        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-          <div className="font-semibold text-slate-700">Configured Prototype Access:</div>
-          <div className="flex justify-between font-mono">
-            <span>Admin ID:</span>
-            <strong className="text-slate-900">Prototype20</strong>
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-slate-700">Prototype login:</span>
+            <span className="text-[10px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Public Demo Access</span>
           </div>
-          <div className="flex justify-between font-mono">
+          <div className="flex justify-between font-mono text-[11px]">
+            <span>Username:</span>
+            <strong className="text-slate-900">{PROTOTYPE_DEMO_CREDENTIALS.username}</strong>
+          </div>
+          <div className="flex justify-between font-mono text-[11px]">
             <span>Password:</span>
-            <strong className="text-slate-900">Admintest@1234</strong>
+            <strong className="text-slate-900">{PROTOTYPE_DEMO_CREDENTIALS.password}</strong>
           </div>
         </div>
       </div>

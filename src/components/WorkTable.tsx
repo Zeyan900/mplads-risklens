@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RecommendedWork, RiskPriority, ReviewStatus } from "@/types/mplad";
 import { RiskBadge, StatusBadge } from "./RiskBadge";
 import { formatINR } from "@/lib/utils";
+import { RISK_SCORE_THRESHOLDS } from "@/lib/constants";
 import {
   Search,
   SlidersHorizontal,
@@ -219,7 +220,14 @@ export function WorkTable({
                     {/* Priority & Work Number */}
                     <td className="py-3 px-4 align-top">
                       <div className="space-y-1">
-                        <RiskBadge priority={work.risk_priority} size="sm" />
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <RiskBadge priority={work.risk_priority} size="sm" />
+                          {(work.unique_work_number === "MPLAD-2026-DL-0142" || work.unique_work_number.includes("DL-0142")) && (
+                            <span className="text-[9px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200">
+                              Featured demo case
+                            </span>
+                          )}
+                        </div>
                         <div className="font-mono text-[11px] font-bold text-[#123B6D]">
                           {work.unique_work_number}
                         </div>
@@ -271,9 +279,9 @@ export function WorkTable({
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`font-mono font-bold text-sm ${
-                            work.risk_score >= 70
+                            work.risk_score >= RISK_SCORE_THRESHOLDS.HIGH_MIN
                               ? "text-red-700"
-                              : work.risk_score >= 40
+                              : work.risk_score >= RISK_SCORE_THRESHOLDS.MEDIUM_MIN
                               ? "text-amber-700"
                               : "text-slate-700"
                           }`}

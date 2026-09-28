@@ -23,10 +23,15 @@ export function RiskEvidenceCard({ work, onOpenEvidence, onQuickReview }: RiskEv
     <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:shadow-md hover:border-slate-300">
       {/* Top Header Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
             {topSignal ? topSignal.title : "Risk Signal For Review"}
           </span>
+          {(work.unique_work_number === "MPLAD-2026-DL-0142" || work.unique_work_number.includes("DL-0142")) && (
+            <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+              Featured demo case
+            </span>
+          )}
         </div>
         <RiskBadge priority={work.risk_priority} score={work.risk_score} size="sm" />
       </div>

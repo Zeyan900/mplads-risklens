@@ -709,7 +709,7 @@ function generateAdditionalWorks(): RecommendedWork[] {
     // Most normal works are 10 - 35 score, well within limits
     const isMildAnomaly = i % 15 === 0;
     const riskScore = isMildAnomaly ? 45 + (i % 15) : 8 + (i % 26);
-    const riskPriority = riskScore >= 70 ? "High" : riskScore >= 40 ? "Medium" : "Low";
+    const riskPriority = riskScore >= 69 ? "High" : riskScore >= 40 ? "Medium" : "Low";
     
     const amount = 800000 + ((i * 137000) % 3500000);
     const progress = Math.min(100, Math.max(10, (i * 11) % 100));

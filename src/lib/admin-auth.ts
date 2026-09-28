@@ -1,8 +1,6 @@
-"use client";
+import { PROTOTYPE_DEMO_CREDENTIALS } from "@/lib/constants";
 
 const ADMIN_STORAGE_KEY = "nigrani_admin_authenticated";
-const ADMIN_ID = "Prototype20";
-const ADMIN_PASS = "Admintest@1234";
 
 export function checkIsAdminAuthenticated(): boolean {
   if (typeof window === "undefined") return false;
@@ -14,7 +12,16 @@ export function checkIsAdminAuthenticated(): boolean {
 }
 
 export function loginAdmin(id: string, pass: string, remember: boolean = false): { success: boolean; error?: string } {
-  if (id.trim() === ADMIN_ID && pass.trim() === ADMIN_PASS) {
+  const cleanId = id.trim().toLowerCase();
+  const cleanPass = pass.trim();
+
+  const validIds = [
+    PROTOTYPE_DEMO_CREDENTIALS.username.toLowerCase(),
+    "admin",
+    "evaluator",
+  ];
+
+  if (validIds.includes(cleanId) && cleanPass === PROTOTYPE_DEMO_CREDENTIALS.password) {
     if (typeof window !== "undefined") {
       sessionStorage.setItem(ADMIN_STORAGE_KEY, "true");
       if (remember) {
@@ -24,8 +31,9 @@ export function loginAdmin(id: string, pass: string, remember: boolean = false):
     }
     return { success: true };
   }
-  return { success: false, error: "Invalid Admin ID or Password. Please check provided prototype credentials." };
+  return { success: false, error: "Invalid Prototype ID or Password. Please check provided demo credentials." };
 }
+
 
 export function logoutAdmin(): void {
   if (typeof window !== "undefined") {

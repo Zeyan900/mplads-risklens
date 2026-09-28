@@ -148,7 +148,7 @@ export default function AdminConsolePage() {
       status: newProgress === 100 ? "Completed" : "In Progress",
       review_status: "Pending Review",
       risk_score: riskScore,
-      risk_priority: riskScore >= 70 ? "High" : riskScore >= 40 ? "Medium" : "Low",
+      risk_priority: riskScore >= 69 ? "High" : riskScore >= 40 ? "Medium" : "Low",
       latitude: 22.7196,
       longitude: 75.8577,
       is_synthetic: true,
@@ -238,7 +238,7 @@ export default function AdminConsolePage() {
         <div className="flex items-center gap-3 text-xs">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-slate-200">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Active Admin: <strong>Prototype20</strong></span>
+            <span>Active Session: <strong>Administrator</strong></span>
           </div>
 
           <Link
