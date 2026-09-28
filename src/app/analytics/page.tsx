@@ -7,15 +7,18 @@ import { LifecycleFunnelChart } from "@/components/Charts/LifecycleFunnelChart";
 import { RiskDistributionChart } from "@/components/Charts/RiskDistributionChart";
 import { CategorySpendChart } from "@/components/Charts/CategorySpendChart";
 import { getStoredWorks } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
+import { DETECTOR_CHANNELS_COUNT } from "@/lib/constants";
 import { BarChart3, ScatterChart, Layers, Info } from "lucide-react";
 
 export default function AnalyticsPage() {
-  const [works, setWorks] = useState<RecommendedWork[]>([]);
+  const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
 
   useEffect(() => {
     setWorks(getStoredWorks());
   }, []);
+
 
   return (
     <AppShell>
@@ -76,8 +79,9 @@ export default function AnalyticsPage() {
               Risk Signal Intensity by Channel
             </h3>
             <p className="text-xs text-slate-500 mb-2">
-              Pan-India distribution of flags generated across 7 detection channels
+              Pan-India distribution of flags generated across {DETECTOR_CHANNELS_COUNT} detection channels
             </p>
+
             <RiskDistributionChart />
           </div>
 

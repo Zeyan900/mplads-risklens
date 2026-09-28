@@ -3,16 +3,18 @@
 import React, { useState, useEffect } from "react";
 import { AppShell } from "@/components/AppShell";
 import { getStoredAgencies } from "@/lib/storage";
+import { INITIAL_AGENCIES } from "@/lib/seed-data";
 import { AgencyProfile } from "@/types/mplad";
 import { formatINR } from "@/lib/utils";
 import { Building2, AlertTriangle, CheckCircle2, TrendingUp, Users, ExternalLink } from "lucide-react";
 
 export default function AgenciesPage() {
-  const [agencies, setAgencies] = useState<AgencyProfile[]>([]);
+  const [agencies, setAgencies] = useState<AgencyProfile[]>(INITIAL_AGENCIES);
 
   useEffect(() => {
     setAgencies(getStoredAgencies());
   }, []);
+
 
   return (
     <AppShell>
@@ -67,11 +69,12 @@ export default function AgenciesPage() {
               </div>
 
               {/* KPI Strip */}
-              <div className="grid grid-cols-4 gap-2 text-center p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                 <div>
                   <span className="text-slate-400 text-[10px] block">Total Works</span>
                   <span className="font-mono font-bold text-slate-900 text-base">{agency.total_works}</span>
                 </div>
+
                 <div>
                   <span className="text-slate-400 text-[10px] block">Completed</span>
                   <span className="font-mono font-bold text-emerald-700 text-base">{agency.completed_works}</span>

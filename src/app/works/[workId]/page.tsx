@@ -8,8 +8,10 @@ import { RiskBadge, StatusBadge } from "@/components/RiskBadge";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { OfficerDecisionModal } from "@/components/OfficerDecisionModal";
 import { getStoredWorks, getStoredRole } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork, UserRole } from "@/types/mplad";
 import { formatINR, formatINRFull, formatDate } from "@/lib/utils";
+import { DEMO_SNAPSHOT_NOTE } from "@/lib/constants";
 import {
   ArrowLeft,
   Building2,
@@ -36,11 +38,18 @@ export default function WorkIntelligencePage({ params }: PageProps) {
   const resolvedParams = use(params);
   const workId = decodeURIComponent(resolvedParams.workId);
 
-  const [work, setWork] = useState<RecommendedWork | null>(null);
+  const [work, setWork] = useState<RecommendedWork | null>(() => {
+    return ALL_SEED_WORKS.find(
+      (w) =>
+        w.unique_work_number.toLowerCase() === workId.toLowerCase() ||
+        encodeURIComponent(w.unique_work_number) === encodeURIComponent(workId)
+    ) || null;
+  });
   const [role, setRole] = useState<UserRole>("district_authority");
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
   const [isDecisionModalOpen, setIsDecisionModalOpen] = useState(false);
   const router = useRouter();
+
 
   useEffect(() => {
     const allWorks = getStoredWorks();
@@ -131,11 +140,17 @@ export default function WorkIntelligencePage({ params }: PageProps) {
                 <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
                   {work.work_category}
                 </span>
+                {work.unique_work_number === "MPLAD-2026-DL-0142" && (
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
+                    Featured demo case
+                  </span>
+                )}
                 {work.is_synthetic && (
                   <span className="text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">
                     Synthetic Demo Control
                   </span>
                 )}
+
               </div>
 
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
