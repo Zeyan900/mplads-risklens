@@ -148,7 +148,7 @@ export default function AdminConsolePage() {
       status: newProgress === 100 ? "Completed" : "In Progress",
       review_status: "Pending Review",
       risk_score: riskScore,
-      risk_priority: riskScore >= 69 ? "High" : riskScore >= 40 ? "Medium" : "Low",
+      risk_priority: riskScore >= 70 ? "High" : riskScore >= 40 ? "Medium" : "Low",
       latitude: 22.7196,
       longitude: 75.8577,
       is_synthetic: true,

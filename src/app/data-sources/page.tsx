@@ -47,22 +47,22 @@ export default function DataSourcesPage() {
 
   const syntheticSources = [
     {
-      title: "Synthetic Baseline & Calibration Portfolio",
+      title: "Synthetic Baseline Portfolio",
       catalogId: "Nigrani Generator (Seed Data)",
       records: "93 Baseline Works · 8 Districts",
-      coverage: "Gaussian Distribution Controls",
+      coverage: "Synthetic Distribution Controls",
       provenance: "Synthetic Control",
       statusBadge: "Synthetic Baseline",
-      description: "Procedurally calibrated works simulating normal peer-group expenditure and milestone completion to establish reliable statistical baselines.",
+      description: "93 procedurally generated synthetic controls (normal and mild-anomaly) plus real anchor cases.",
     },
     {
-      title: "Real Anchor Case Studies (High Severity)",
+      title: "Anchor Case Studies (High Severity)",
       catalogId: "MoSPI Cases #183102 & #110940",
       records: "6 Priority Case Flags",
       coverage: "Indore, Delhi & South Andamans",
       provenance: "Real Anchor Case",
       statusBadge: "Real Cases",
-      description: "Direct rows reflecting actual documented patterns: Trust/Society ceiling breaches, severe payment-progress divergence, and single-vendor concentrations.",
+      description: "Direct rows reflecting documented scenarios: Trust/Society ceiling breaches, severe payment-progress divergence, and single-vendor concentrations.",
     },
   ];
 
@@ -144,7 +144,7 @@ export default function DataSourcesPage() {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-              2. Synthetic Controls &amp; Calibrated Anchor Scenarios
+              2. Synthetic Controls &amp; Procedurally Generated Datasets
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

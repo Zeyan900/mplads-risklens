@@ -122,7 +122,7 @@ export const RISK_CHANNELS_META: Record<
 export const DETECTOR_CHANNELS_COUNT = Object.keys(RISK_CHANNELS_META).length;
 
 export const RISK_SCORE_THRESHOLDS = {
-  HIGH_MIN: 69, // MP-0205 scores 69 and is High priority
+  HIGH_MIN: 70,
   MEDIUM_MIN: 40,
   LOW_MAX: 39,
 } as const;
