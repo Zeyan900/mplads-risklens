@@ -15,10 +15,22 @@ export function getStoredWorks(): RecommendedWork[] {
       localStorage.setItem(WORKS_KEY, JSON.stringify(ALL_SEED_WORKS));
       return ALL_SEED_WORKS;
     }
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed;
+    }
+    localStorage.setItem(WORKS_KEY, JSON.stringify(ALL_SEED_WORKS));
+    return ALL_SEED_WORKS;
   } catch {
     return ALL_SEED_WORKS;
   }
+}
+
+export function getCriticalReviewCount(works?: RecommendedWork[]): number {
+  const dataset = works || getStoredWorks();
+  return dataset.filter(
+    (w) => w.risk_priority === "High" && w.review_status === "Pending Review"
+  ).length;
 }
 
 export function getWorkById(workId: string): RecommendedWork | undefined {

@@ -15,19 +15,21 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
-import { getStoredWorks } from "@/lib/storage";
+import { getStoredWorks, getCriticalReviewCount } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
 import { AppShell } from "@/components/AppShell";
+import { DEMO_SNAPSHOT_NOTE } from "@/lib/constants";
 
 export default function LandingPage() {
-  const [works, setWorks] = useState<RecommendedWork[]>([]);
+  const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
 
   useEffect(() => {
     setWorks(getStoredWorks());
   }, []);
 
-  const totalWorks = works.length || 101;
-  const highRiskWorks = works.filter((w) => w.risk_priority === "High").length || 12;
+  const totalWorks = works.length;
+  const highRiskWorks = getCriticalReviewCount(works);
   const sampleAnchor = works.find((w) => w.unique_work_number === "MPLAD-2026-DL-0142") || works[0];
 
   return (
@@ -43,7 +45,7 @@ export default function LandingPage() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>SMART INDIA HACKATHON 2026 · PS 26102</span>
               <span className="text-slate-300">•</span>
-              <span className="text-slate-600 font-normal">Ministry of Statistics & Programme Implementation</span>
+              <span className="text-slate-600 font-normal">Ministry of Statistics &amp; Programme Implementation</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -84,7 +86,11 @@ export default function LandingPage() {
           {/* Prototype Attribution Note */}
           <div className="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>Prototype developed by <strong>Hacksmiths</strong> for SIH 2026</span>
-            <span className="text-slate-400">Demonstration system • Strictly non-accusatory framing</span>
+            <div className="flex items-center gap-2 text-slate-400">
+              <span>{DEMO_SNAPSHOT_NOTE}</span>
+              <span>•</span>
+              <span>Demonstration system • Non-accusatory framing</span>
+            </div>
           </div>
         </section>
 
@@ -111,7 +117,7 @@ export default function LandingPage() {
                 { step: "3", title: "Underlying Data Evidence", desc: "Linked PFMS payment vouchers, eSAKSHI sanction orders, and measurement book entries." },
                 { step: "4", title: "Statutory Guideline Benchmark", desc: "Clear comparison against official MPLADS Rules (April 2023) or peer-group medians." },
                 { step: "5", title: "Human Review Determination", desc: "District officer verifies, seeks documentation, assigns inspection, or dismisses." },
-                { step: "6", title: "Immutable Audit Log", desc: "Every officer decision is cryptographically timestamped for post-facto accountability." },
+                { step: "6", title: "Chronological Audit Log", desc: "Every officer decision is logged chronologically in the audit trail for post-facto accountability." },
               ].map((item) => (
                 <div
                   key={item.step}
@@ -135,9 +141,14 @@ export default function LandingPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Live Evidence Card Preview
               </span>
-              <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                Active Telemetry Node
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  Featured demo case
+                </span>
+                <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  Active Telemetry Node
+                </span>
+              </div>
             </div>
 
             {/* Signature Card Highlight */}
@@ -148,11 +159,15 @@ export default function LandingPage() {
                     <span className="text-xs font-bold text-red-700 uppercase tracking-wide bg-red-50 px-2.5 py-1 rounded-md border border-red-200">
                       Payment-Progress Mismatch · High Review
                     </span>
+                    <span className="text-[10px] font-bold uppercase text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                      Featured demo case
+                    </span>
                   </div>
                   <span className="font-mono text-xs font-bold text-slate-600">
                     Review Score: 78/100
                   </span>
                 </div>
+
 
                 <div className="mt-4">
                   <div className="text-xs font-mono text-slate-400">

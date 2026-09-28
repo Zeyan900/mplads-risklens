@@ -4,16 +4,18 @@ import React, { useState, useEffect } from "react";
 import { AppShell } from "@/components/AppShell";
 import { GISMapComponent } from "@/components/GISMapComponent";
 import { getStoredWorks } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
 import { MapPin, Layers, Info, AlertTriangle } from "lucide-react";
 
 export default function MapPage() {
-  const [works, setWorks] = useState<RecommendedWork[]>([]);
+  const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
   const [selectedRegion, setSelectedRegion] = useState<"Indore" | "South Andamans" | "Delhi" | "All">("Indore");
 
   useEffect(() => {
     setWorks(getStoredWorks());
   }, []);
+
 
   return (
     <AppShell>

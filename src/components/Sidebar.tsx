@@ -24,7 +24,7 @@ interface SidebarProps {
   reviewCount?: number;
 }
 
-export function Sidebar({ isOpen, onClose, reviewCount = 12 }: SidebarProps) {
+export function Sidebar({ isOpen, onClose, reviewCount = 6 }: SidebarProps) {
   const pathname = usePathname();
 
   const navGroups = [

@@ -5,7 +5,8 @@ import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import { RoleSwitcherModal } from "./RoleSwitcherModal";
 import { CommandPalette } from "./CommandPalette";
-import { getStoredRole, setStoredRole, getStoredWorks } from "@/lib/storage";
+import { getStoredRole, setStoredRole, getStoredWorks, getCriticalReviewCount } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { UserRole } from "@/types/mplad";
 
 interface AppShellProps {
@@ -18,7 +19,7 @@ export function AppShell({ children }: AppShellProps) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [selectedDistrict, setSelectedDistrict] = useState("All Districts");
-  const [reviewCount, setReviewCount] = useState(12);
+  const [reviewCount, setReviewCount] = useState<number>(() => getCriticalReviewCount(ALL_SEED_WORKS));
 
   useEffect(() => {
     // Sync active role from storage
@@ -26,11 +27,9 @@ export function AppShell({ children }: AppShellProps) {
 
     const updateCounts = () => {
       const works = getStoredWorks();
-      const highOrPending = works.filter(
-        (w) => w.risk_priority === "High" && w.review_status === "Pending Review"
-      ).length;
-      setReviewCount(highOrPending);
+      setReviewCount(getCriticalReviewCount(works));
     };
+
 
     updateCounts();
 
@@ -104,11 +103,11 @@ export function AppShell({ children }: AppShellProps) {
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500">
-                <span>MoSPI eSAKSHI Compatible</span>
+                <span>Aligned to MoSPI eSAKSHI Schema</span>
                 <span>•</span>
-                <span>GIGW 3.0 Accessible</span>
+                <span>Designed with GIGW 3.0 Accessibility Guidance</span>
                 <span>•</span>
-                <span>LGD Standardized</span>
+                <span>LGD Standardized (Ministry of Panchayati Raj)</span>
               </div>
             </div>
           </footer>

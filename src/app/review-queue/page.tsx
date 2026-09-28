@@ -5,11 +5,13 @@ import { AppShell } from "@/components/AppShell";
 import { WorkTable } from "@/components/WorkTable";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { getStoredWorks } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork } from "@/types/mplad";
+import { EmptyStateFallback } from "@/components/SkeletonLoader";
 import { ShieldAlert, AlertTriangle, Clock, CheckCircle2, FileSearch } from "lucide-react";
 
 export default function ReviewQueuePage() {
-  const [works, setWorks] = useState<RecommendedWork[]>([]);
+  const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
   const [activeEvidenceWork, setActiveEvidenceWork] = useState<RecommendedWork | null>(null);
   const [isEvidenceDrawerOpen, setIsEvidenceDrawerOpen] = useState(false);
 
@@ -23,6 +25,7 @@ export default function ReviewQueuePage() {
     window.addEventListener("nigrani_data_update", handleUpdate);
     return () => window.removeEventListener("nigrani_data_update", handleUpdate);
   }, []);
+
 
   const highCount = works.filter((w) => w.risk_priority === "High").length;
   const medCount = works.filter((w) => w.risk_priority === "Medium").length;

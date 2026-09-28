@@ -10,7 +10,10 @@ import { RiskDistributionChart } from "@/components/Charts/RiskDistributionChart
 import { LifecycleFunnelChart } from "@/components/Charts/LifecycleFunnelChart";
 import { CategorySpendChart } from "@/components/Charts/CategorySpendChart";
 import { getStoredWorks, getStoredRole } from "@/lib/storage";
+import { ALL_SEED_WORKS } from "@/lib/seed-data";
 import { RecommendedWork, UserRole } from "@/types/mplad";
+import { DETECTOR_CHANNELS_COUNT, DEMO_SNAPSHOT_NOTE } from "@/lib/constants";
+import { EmptyStateFallback } from "@/components/SkeletonLoader";
 import {
   Briefcase,
   AlertTriangle,
@@ -24,7 +27,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const [works, setWorks] = useState<RecommendedWork[]>([]);
+  const [works, setWorks] = useState<RecommendedWork[]>(ALL_SEED_WORKS);
   const [role, setRole] = useState<UserRole>("district_authority");
   const [activeEvidenceWork, setActiveEvidenceWork] = useState<RecommendedWork | null>(null);
   const [isEvidenceDrawerOpen, setIsEvidenceDrawerOpen] = useState(false);
@@ -82,10 +85,10 @@ export default function DashboardPage() {
           <div className="flex items-center gap-3 text-xs">
             <div className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs text-slate-600 flex items-center gap-1.5">
               <RefreshCw className="w-3.5 h-3.5 text-slate-400" />
-              <span>Data As On: <strong>18-Aug-2026</strong></span>
+              <span>{DEMO_SNAPSHOT_NOTE}</span>
             </div>
             <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium text-[11px]">
-              Engine Active (7 Detectors)
+              Engine Active ({DETECTOR_CHANNELS_COUNT} Detectors)
             </span>
           </div>
         </div>
@@ -119,7 +122,7 @@ export default function DashboardPage() {
           />
           <MetricCard
             label="Overdue Sanctions"
-            value={overdueWorks || 7}
+            value={overdueWorks}
             subtext="works"
             contextSentence="Exceeds 75-day turnaround guideline"
             icon={ClockAlert}
@@ -127,13 +130,14 @@ export default function DashboardPage() {
           />
           <MetricCard
             label="Evidence Gaps"
-            value={evidenceGaps || 5}
+            value={evidenceGaps}
             subtext="missing photos"
             contextSentence="Payments cleared without visual upload"
             icon={ImageOff}
             variant="warning"
           />
         </div>
+
 
         {/* Priority Review Queue Preview */}
         <section className="space-y-4">

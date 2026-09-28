@@ -119,6 +119,24 @@ export const RISK_CHANNELS_META: Record<
   },
 };
 
+export const DETECTOR_CHANNELS_COUNT = Object.keys(RISK_CHANNELS_META).length;
+
+export const RISK_SCORE_THRESHOLDS = {
+  HIGH_MIN: 69, // MP-0205 scores 69 and is High priority
+  MEDIUM_MIN: 40,
+  LOW_MAX: 39,
+} as const;
+
+export const DEMO_SNAPSHOT_DATE = "18-Aug-2026";
+export const DEMO_SNAPSHOT_NOTE = "Demo snapshot as on 18-Aug-2026";
+export const PROTOTYPE_AUTH_DISCLAIMER = "Prototype authentication - not for production";
+
+export const PROTOTYPE_DEMO_CREDENTIALS = {
+  username: "demo_reviewer",
+  password: "Nigrani@2026",
+  roleName: "District Authority (Operational Reviewer)",
+} as const;
+
 export const GUIDELINE_THRESHOLDS = {
   annual_entitlement_cr: 5.0,
   sc_mandate_min_pct: 15.0,
@@ -132,9 +150,10 @@ export const GUIDELINE_THRESHOLDS = {
 
 export const DATA_PROVENANCE_INFO = {
   version: "SIH-2026-v1.0",
-  last_refresh: "18 Sep 2026, 08:00 IST",
+  last_refresh: "18-Aug-2026",
   recommended_works_dataset: "18th Lok Sabha MPLADS Recommended Works (Dataful/MoSPI #22567, 175,298 rows)",
   vendor_expenditure_dataset: "18th Lok Sabha MPLADS Vendor Payments (Dataful/MoSPI #22565, 143,257 rows)",
   guidelines_ref: "Official MPLADS Guidelines, MoSPI, April 2023",
   lgd_ref: "Local Government Directory (LGD), Ministry of Panchayati Raj",
 };
+
